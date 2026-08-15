@@ -30,16 +30,19 @@ competing teleop commands would fight the controller:
 bash task2_isaacsim/scripts/run_isaacsim_teleop.sh --scene room
 ```
 
-With the benchmark's Task 2 eval stack running, replace `[PATH TO]` and
-`N` and run a scored batch (scene reset → rollout → IoU). Mount the eval
-artifact directory read-only at `/workspace/eval-artifacts` so IoU JSON
-is visible, and mount `/workspace/camelo-ebim/outputs` to keep results:
+With the benchmark's Task 2 eval stack running, replace
+`[PATH TO WORKSPACE]` and `N` and run a scored batch (scene reset →
+rollout → IoU). Mount the eval artifact directory read-only at
+`/workspace/eval-artifacts` so IoU JSON is visible, and mount
+`/workspace/camelo-ebim/outputs` to keep results. IoU files live under
+`$HOME/docker/ebim-challenge` because the eval stack stores them with
+Isaac Sim's other persistent container data, not in the git checkout:
 
 ```bash
 docker run --rm --network host --ipc host \
-    -v [PATH TO]/ebim-benchmark:/workspace/ebim-benchmark \
-    -v [PATH TO]/ebim-challenge/eval-task2/evaluate:/workspace/eval-artifacts:ro \
-    -v [PATH TO]/outputs:/workspace/camelo-ebim/outputs \
+    -v [PATH TO WORKSPACE]/ebim-benchmark:/workspace/ebim-benchmark \
+    -v $HOME/docker/ebim-challenge/eval-task2/evaluate:/workspace/eval-artifacts:ro \
+    -v [PATH TO WORKSPACE]/outputs:/workspace/camelo-ebim/outputs \
     -e CAMELO_MODE=eval -e CAMELO_EPISODES=N \
     -e EVAL_OUTPUT_DIR=/workspace/eval-artifacts \
     camelo-task2
