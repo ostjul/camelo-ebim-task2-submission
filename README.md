@@ -27,8 +27,7 @@ and state topics must be enabled (`--record`), the spine pinned at the
 competing teleop commands would fight the controller:
 
 ```bash
-bash task2_isaacsim/scripts/run_isaacsim_teleop.sh --scene room -- --record \
-  --spine-keyboard-min 0.50 --spine-keyboard-max 0.50
+bash task2_isaacsim/scripts/run_isaacsim_teleop.sh --scene room
 ```
 
 With the benchmark's Task 2 eval stack running, replace `[PATH TO]` and
