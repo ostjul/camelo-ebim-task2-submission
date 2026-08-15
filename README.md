@@ -15,7 +15,7 @@ prebuilt image the Dockerfile pins.
 docker build -t camelo-task2 .
 ```
 
-(Equivalent to `docker pull ghcr.io/ostjul/camelo-ebim-task2-submission:v0.1.0` — the build only resolves the
+(Equivalent to `docker pull ghcr.io/ostjul/camelo-ebim-task2-submission:v0.1.1` — the build only resolves the
 pinned release image.)
 
 ## Run
@@ -30,7 +30,7 @@ arm teleoperation — competing teleop commands would fight the controller.
 docker run --rm --network host --ipc host camelo-task2
 ```
 
-- Runs on CPU and fetches nothing at startup — policy and data are baked
+- Runs on CPU (tested on linux x86_64 and arm64) and fetches nothing at startup — policy and data are baked
   into the image.
 - The container waits for the sim clock and robot state, runs one
   autonomous episode (approach → placement, 45 sim-seconds), and exits;
@@ -54,4 +54,4 @@ Team **Camelo** — point of contact on the submission issue.
 
 ---
 
-Release `v0.1.0` — 2026-08-15 (build `309a653`).
+Release `v0.1.1` — 2026-08-15 (build `69e7728`).
