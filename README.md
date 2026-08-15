@@ -20,26 +20,37 @@ pinned release image.)
 
 ## Run
 
-Prerequisite: the official Task 2 `room` scene and its helper containers
-are up on the host network with the recording/state topic set enabled
-(scene launched with `--record`, spine pinned at the 0.50 m operating
-height via `--spine-keyboard-min/max 0.50`) and **no** keyboard/browser
-arm teleoperation — competing teleop commands would fight the controller.
+Clone the official Task 2 benchmark, check out `main`, and start the
+`room` scene with its helper containers on the host network. Recording
+and state topics must be enabled (`--record`), the spine pinned at the
+0.50 m operating height, and **no** keyboard/browser arm teleoperation —
+competing teleop commands would fight the controller:
 
 ```bash
-docker run --rm --network host --ipc host camelo-task2
+bash task2_isaacsim/scripts/run_isaacsim_teleop.sh --scene room -- --record \
+  --spine-keyboard-min 0.50 --spine-keyboard-max 0.50
+```
+
+With the benchmark's Task 2 eval stack running, replace `[PATH TO]` and
+`N` and run a scored batch (scene reset → rollout → IoU). Mount the eval
+artifact directory read-only at `/workspace/eval-artifacts` so IoU JSON
+is visible, and mount `/workspace/camelo-ebim/outputs` to keep results:
+
+```bash
+docker run --rm --network host --ipc host \
+    -v [PATH TO]/ebim-benchmark:/workspace/ebim-benchmark \
+    -v [PATH TO]/ebim-challenge/eval-task2/evaluate:/workspace/eval-artifacts:ro \
+    -v [PATH TO]/outputs:/workspace/camelo-ebim/outputs \
+    -e CAMELO_MODE=eval -e CAMELO_EPISODES=N \
+    -e EVAL_OUTPUT_DIR=/workspace/eval-artifacts \
+    camelo-task2
 ```
 
 - Runs on CPU (tested on linux x86_64 and arm64) and fetches nothing at startup — policy and data are baked
   into the image.
-- The container waits for the sim clock and robot state, runs one
-  autonomous episode (approach → placement, 45 sim-seconds), and exits;
-  start it again for another episode.
-- Scored batches (scene reset → rollout → IoU) are built in: add
-  `-e CAMELO_MODE=eval -e CAMELO_EPISODES=<N>` with the benchmark's
-  Task 2 eval stack running and its artifact directory mounted read-only
-  at `/workspace/eval-artifacts`; results are written under
-  `/workspace/camelo-ebim/outputs` (mount it to keep them).
+- The container waits for the sim clock and robot state, runs `N`
+  autonomous episodes (approach → placement, 45 sim-seconds each), and
+  exits.
 
 ## Topics used
 
