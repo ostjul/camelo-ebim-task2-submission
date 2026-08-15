@@ -54,4 +54,4 @@ Team **Camelo** — point of contact on the submission issue.
 
 ---
 
-Release `v0.1.0` — 2026-08-15 (build `6c0da59`).
+Release `v0.1.0` — 2026-08-15 (build `309a653`).
