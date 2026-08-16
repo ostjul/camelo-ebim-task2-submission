@@ -15,7 +15,7 @@ prebuilt image the Dockerfile pins.
 docker build -t camelo-task2 .
 ```
 
-(Equivalent to `docker pull ghcr.io/ostjul/camelo-ebim-task2-submission:v0.1.2` — the build only resolves the
+(Equivalent to `docker pull ghcr.io/ostjul/camelo-ebim-task2-submission:v0.1.3` — the build only resolves the
 pinned release image.)
 
 ## Run
@@ -109,4 +109,4 @@ Team **Camelo** — point of contact on the submission issue.
 
 ---
 
-Release `v0.1.2` — 2026-08-16 (build `cbe6b67`).
+Release `v0.1.3` — 2026-08-16 (build `e497fa2`).

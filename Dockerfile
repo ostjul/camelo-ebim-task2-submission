@@ -5,5 +5,5 @@
 #
 #   docker build -t camelo-task2 .
 #
-# release v0.1.2 (2026-08-16)
-FROM ghcr.io/ostjul/camelo-ebim-task2-submission:v0.1.2
+# release v0.1.3 (2026-08-16)
+FROM ghcr.io/ostjul/camelo-ebim-task2-submission:v0.1.3
