@@ -89,12 +89,12 @@ docker run --rm --network host --ipc host \
 The IoU JSONs live under `$HOME/docker/ebim-challenge` because the eval
 stack stores them with Isaac Sim's other persistent container data rather
 than in the git checkout; adjust the path if your Isaac docker root
-differs. Without that mount every episode scores as degraded. Results land
-in `outputs/eval/<run>/results.csv` and `summary.json`.
+differs. Without that mount every episode scores as degraded.
 
-The image is deliberately slim and carries no `ffmpeg`, so the optional
-per-episode `eval_camera.mp4` is skipped with a
-`write_rgb_mp4: ffmpeg not on PATH` line in the log. Scoring is unaffected.
+Results land in `outputs/eval/<run>/`: `results.csv` and `summary.json`
+for the scores and executor health, plus `episode_***/eval_camera.mp4` —
+the overhead scoring view of each rollout, for reviewing what the policy
+actually did.
 
 ## Topics used
 
@@ -109,4 +109,4 @@ Team **Camelo** — point of contact on the submission issue.
 
 ---
 
-Release `v0.1.1` — 2026-08-16 (build `4e75b70`).
+Release `v0.1.1` — 2026-08-16 (build `6223f08`).
